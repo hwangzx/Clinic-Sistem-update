@@ -1,4 +1,4 @@
-class Paciente:
+class Cadastro:
 
     def __init__(self, idPaciente: int, nome: str, email: str,sexo: str, cpf: str, data_nascimento:str):
         self.__idPaciente = idPaciente
@@ -41,25 +41,25 @@ class Paciente:
         return  self.__data_nascimento
 
     def __eq__(self, other):
-        return self.__idPaciente == other.numeroPaciente
+        return self.__idPaciente == other.idPaciente
 
-    def pacienteDict(self):
+    def cadastroDict(self):
         return {
-            "Número":self.__idPaciente,
-            "Nome": self.__nome,
-            "Email": self.__email,
-            "Sexo": self.__sexo,
-            "CPF": self.__cpf,
-            "Data de Nascimento": self.__data_nascimento
+            "id":self.__idPaciente,
+            "nome": self.__nome,
+            "email": self.__email,
+            "sexo": self.__sexo,
+            "cpf": self.__cpf,
+            "data_nascimento": self.__data_nascimento
         }
 
     @staticmethod
     def dict_to_object(data):
-        return Paciente(
-            data["ID"],
-            data["Nome"],
-            data["Email"],
-            data["Sexo"],
-            data["CPF"],
-            data["Data de Nascimento"]
+        return Cadastro(
+            data["id"],
+            data["nome"],
+            data["email"],
+            data["sexo"],
+            data["cpf"],
+            data["data_nascimento"]
         )

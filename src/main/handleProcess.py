@@ -1,0 +1,28 @@
+from flet import *
+
+from src.main.constructors.cadastro_constructor import cadastro_constructor
+from src.main.constructors.pacienteConstructor import paciente_constructor
+from src.main.constructors.agendamento_constructor import agendamento_constructor
+
+
+def app(page: Page):
+
+    page.title = "Controle Clínica"
+
+    def change_route(e):
+        page.views.clear()
+
+        if e.route == "/":
+            page.views.append(cadastro_constructor(page))
+
+        elif e.route == "/pacientes":
+            page.views.append(paciente_constructor(page))
+
+        elif e.route == "/agendamentos":
+            page.views.append(agendamento_constructor(page))
+
+        page.update()
+
+    page.on_route_change = change_route
+
+    page.go("/")

@@ -1,9 +1,9 @@
-from src.model.DAO.base_db import BaseBD
+from src.model.DAO.base_db import BaseDB
 
 class Paciente_DAO:
 
     def __init__(self):
-        self.__conn = BaseBD("pacientes.json")
+        self.__conn = BaseDB("paciente.json")
 
     def addPacientes(self, data: dict):
         try:
@@ -13,14 +13,14 @@ class Paciente_DAO:
             raise ValueError("Erro no momento de salvar paciente no banco de dados", e)
 
     def lerPacientes(self):
-        return self.__conn.readList()
+        return self.__conn.read_list()
 
     def deletarPaciente(self, idPaciente):
         nova_lista = [paciente for paciente in self.lerPacientes() if paciente ["id"] != idPaciente]
         if len (nova_lista) == len(self.lerPacientes()):
             raise ValueError ("Nenhum paciente encontrado com esse ID")
 
-        self.__conn.saveList(nova_lista)
+        self.__conn.save_list(nova_lista)
         print("Deletado com sucesso !")
 
     def buscarPorID(self, id):

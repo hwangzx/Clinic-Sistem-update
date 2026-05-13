@@ -1,12 +1,12 @@
-from src.model.DAO.base_db import BaseBD
+from src.model.DAO.base_db import BaseDB
 
-class Quantidade(BaseBD):
+class Quantidade(BaseDB):
 
     def __init__(self):
         super().__init__("quantidade.json")
 
     def lerQuantidade(self):
-        return self.readList()
+        return self.read_list()
 
     def add_novo_paciente_quantidade(self, data):
         self.save(data)
@@ -18,7 +18,7 @@ class Quantidade(BaseBD):
         novaLista = self.lerQuantidade()
         novaLista[linha] = paciente
 
-        self.saveList(novaLista)
+        self.save_list(novaLista)
 
     def decrementar_paciente_estoque(self, idPaciente, quantidade: int):
         linha, paciente = [(index, paciente) for index, paciente in enumerate(self.lerQuantidade()) if paciente ["id"] == idPaciente][0]
@@ -26,7 +26,7 @@ class Quantidade(BaseBD):
         novaLista = self.lerQuantidade()
         novaLista[linha] = paciente
 
-        self.saveList(novaLista)
+        self.save_list(novaLista)
 
     def buscar_por_idPaciente_quantidade(self, id):
         try:
